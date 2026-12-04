@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1a3a">
+<title>Mitspielen – Merry Quizmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/schueler.css">
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="stu">
+  <header class="shead">
+    <h1>Merry <span>Quizmas</span></h1>
+    <div class="me" id="me" hidden><svg viewBox="0 0 132 58"><use href="#sled" width="132" height="58"/></svg><b id="meName"></b></div>
+  </header>
+
+  <section id="vCode" class="box" hidden>
+    <h2>Raum-Code eingeben</h2>
+    <p class="hint">Der Code steht auf der Tafel unter dem QR-Code.</p>
+    <input type="text" id="code" maxlength="5" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Raum-Code" placeholder="z. B. K7QPA">
+    <button type="button" class="pri big" id="bGo">Verbinden</button>
+  </section>
+
+  <section id="vConn" class="box center">
+    <div class="spin" aria-hidden="true"></div>
+    <p id="connMsg" aria-live="polite">Verbinde mit dem Spiel …</p>
+    <button type="button" id="bRetry" hidden>Nochmal versuchen</button>
+    <button type="button" id="bOther" hidden>Anderen Code eingeben</button>
+  </section>
+
+  <section id="vJoin" class="box" hidden>
+    <h2>Steigt in euren Schlitten</h2>
+    <label for="tName">Teamname</label>
+    <input type="text" id="tName" maxlength="20" autocomplete="off" placeholder="z. B. Die Zimtsterne">
+    <p class="lab">Farbe des Schlittens</p>
+    <div class="cols" id="cols" role="radiogroup" aria-label="Farbe"></div>
+    <p class="msg err" id="jErr" aria-live="assertive"></p>
+    <button type="button" class="pri big" id="bJoin">Mitfahren!</button>
+  </section>
+
+  <section id="vWait" class="box center" hidden>
+    <div class="bigsled" id="wSled"><svg viewBox="0 0 132 58"><use href="#sled" width="132" height="58"/></svg></div>
+    <h2 id="wName"></h2>
+    <p>Ihr seid dabei! Schaut nach vorn – gleich geht das Rennen los.</p>
+    <button type="button" id="bEdit">Name oder Farbe ändern</button>
+  </section>
+
+  <section id="vQ" class="box" hidden>
+    <p class="qmeta" id="qMeta"></p>
+    <h2 class="sq" id="qText"></h2>
+    <div class="sopts" id="sOpts"></div>
+    <p class="msg" id="qHint" aria-live="polite"></p>
+  </section>
+
+  <section id="vRev" class="box center" hidden>
+    <div class="verdict" id="vd"></div>
+    <p class="rmsg" id="rMsg"></p>
+    <p id="rSol" class="hint"></p>
+    <div class="prog" id="prog"></div>
+    <p class="hint">Gleich kommt die nächste Frage.</p>
+  </section>
+
+  <section id="vFin" class="box center" hidden>
+    <div class="bigsled" id="fSled"><svg viewBox="0 0 132 58"><use href="#sled" width="132" height="58"/></svg></div>
+    <h2 id="fTitle"></h2>
+    <p id="fText"></p>
+  </section>
+
+  <section id="vBusy" class="box center" hidden>
+    <h2>Das Rennen läuft schon</h2>
+    <p>Neue Teams können erst beim nächsten Rennen einsteigen. Fragt eure Lehrkraft.</p>
+  </section>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sled" viewBox="0 0 132 58">
+    <path d="M56 30 L94 25" stroke="#7a4a2a" stroke-width="1.6" fill="none"/>
+    <g stroke="#6b4226" stroke-width="3.2" stroke-linecap="round"><path d="M92 36 L88 50"/><path d="M96 37 L97 51"/><path d="M108 36 L106 50"/><path d="M112 34 L117 47"/></g>
+    <ellipse cx="102" cy="31" rx="15" ry="8" fill="#8a5a34"/><ellipse cx="100" cy="34" rx="9" ry="3.5" fill="#c8996a"/>
+    <path d="M112 28 L118 16" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="121" cy="14" rx="7" ry="4.5" fill="#8a5a34"/><circle cx="127.5" cy="14.5" r="2.2" fill="#2b1a10"/><circle cx="121" cy="12.5" r="1" fill="#111"/>
+    <path d="M116 10 L113 2 M114.5 6 L110 5 M120 10 L122 2 M121 6 L125.5 4" stroke="#d8b27a" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M86 28 l-5 -2" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/>
+    <path d="M94 25 Q102 22 112 26" stroke="#f4c74f" stroke-width="2.2" fill="none"/>
+    <rect x="10" y="13" width="13" height="11" rx="1.5" fill="#2a9d8f"/><path d="M16.5 13 V24 M10 18.5 H23" stroke="#fff" stroke-width="1.6"/>
+    <rect x="20" y="8" width="11" height="15" rx="1.5" fill="#f4c74f"/><path d="M25.5 8 V23" stroke="#d7263d" stroke-width="1.8"/><path d="M22 6 q3.5 -4 3.5 2 q0 -6 3.5 -2" stroke="#d7263d" stroke-width="1.5" fill="none"/>
+    <path d="M44 22 q-9 -2 -8 -10 q2 -6 9 -5 q7 1 7 7 v8 z" fill="#c1121f"/>
+    <path d="M37 16 h14" stroke="#fff" stroke-width="2.4"/>
+    <circle cx="45" cy="5.5" r="4.6" fill="#f1c7a5"/>
+    <path d="M40.5 6 q4.5 9 9 0 q-1 3 -4.5 2.5 q-3.5 .5 -4.5 -2.5z" fill="#fff"/>
+    <path d="M40 4 Q44 -5 52 1 L50 3 Z" fill="#c1121f"/><circle cx="52.5" cy="1.5" r="2" fill="#fff"/><path d="M40 4 h10" stroke="#fff" stroke-width="2"/>
+    <path d="M6 36 Q6 22 18 22 L54 22 Q60 22 62 30 L62 38 L12 40 Q6 40 6 36 Z" fill="currentColor"/>
+    <path d="M10 25 H56" stroke="#fff6" stroke-width="2"/>
+    <path d="M18 40 V46 M50 39 V46" stroke="#b8901f" stroke-width="2.4"/>
+    <path d="M2 46 H62 Q72 46 70 38" stroke="#e0b330" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/schueler.js"></script>
+</body>
+</html>

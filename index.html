@@ -91,8 +91,28 @@
   <div class="grid2">
     <div class="card teams">
       <h2>Teams</h2>
-      <div class="row"><label for="tCount">Anzahl Teams</label><select id="tCount"></select><span class="hint">bis zu 8 Schlitten</span></div>
-      <div id="tList"></div>
+      <div class="seg" role="group" aria-label="Wie melden sich die Teams an?">
+        <button type="button" id="mHandy" aria-pressed="true">Anmeldung per Handy</button>
+        <button type="button" id="mPc" aria-pressed="false">Am Lehrer-PC eintragen</button>
+      </div>
+      <div id="pcTeams" hidden>
+        <div class="row"><label for="tCount">Anzahl Teams</label><select id="tCount"></select><span class="hint">bis zu 8 Schlitten</span></div>
+        <div id="tList"></div>
+      </div>
+      <div id="handyTeams">
+        <div class="join">
+          <div class="qr" id="qr" aria-label="QR-Code zum Mitspielen"></div>
+          <div>
+            <p style="margin:0">Scannt den QR-Code oder öffnet <b id="jUrl" class="url"></b> und gebt diesen Code ein:</p>
+            <p class="code" id="jCode">…</p>
+            <p class="msg" id="netStat" aria-live="polite"></p>
+            <div class="row"><button type="button" class="gold" id="bQrBig">QR-Code groß zeigen</button><button type="button" id="bNewRoom">Neuen Code erzeugen</button></div>
+          </div>
+        </div>
+        <h3 class="lh">Angemeldet: <span id="lCount">0</span> von 8</h3>
+        <ul class="lobby" id="lobby"></ul>
+        <div class="row"><input type="text" id="addName" maxlength="20" placeholder="Team ohne Handy" aria-label="Name für ein Team ohne Handy" style="flex:1"><button type="button" id="bAdd">Hinzufügen</button></div>
+      </div>
     </div>
     <div class="card">
       <h2>Strecke und Regeln</h2>
@@ -142,6 +162,17 @@
   </div>
 </section>
 </main>
+
+<div class="ov" id="qrOv" hidden role="dialog" aria-modal="true" aria-labelledby="qrT">
+  <div class="qrbig">
+    <h2 id="qrT">Steigt ein!</h2>
+    <div class="qr" id="qrBig"></div>
+    <p class="code" id="qrCode2"></p>
+    <p class="url" id="qrUrl2"></p>
+    <p><b id="qrCount">0</b> von 8 Schlitten besetzt</p>
+    <button type="button" class="pri" id="bQrClose">Schließen</button>
+  </div>
+</div>
 
 <div class="ov" id="pod" hidden role="dialog" aria-modal="true" aria-labelledby="podT">
   <div class="pod">
@@ -194,6 +225,8 @@
   </symbol>
 </svg>
 
+<script src="js/vendor/peerjs.min.js"></script>
+<script src="js/vendor/qrcode.js"></script>
 <script src="js/fragen.js"></script>
 <script src="js/app.js"></script>
 </body>

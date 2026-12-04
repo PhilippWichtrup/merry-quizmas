@@ -10,12 +10,20 @@ Ein Weihnachts-Quizrennen für die Klasse: Bis zu 8 Teams fahren mit Rentier-Sch
 ## Dateien
 | Datei | Inhalt |
 |---|---|
-| `index.html` | Aufbau der Seite und Grafiken (SVG) |
+| `index.html` | Lehrer-Ansicht für den Beamer: Rennbahn, Fragen, QR-Code |
+| `mitspielen.html` | Schüler-Ansicht fürs Handy: anmelden, Farbe wählen, antworten |
 | `css/style.css` | Farben, Layout, Animationen |
+| `css/schueler.css` | Zusätzliche Gestaltung der Handy-Ansicht |
 | `js/fragen.js` | Beispielfragen (Format: `Frage \| richtig \| falsch \| falsch \| falsch`) |
-| `js/app.js` | Spiellogik, Bibliothek, Claude-Fragengenerator |
+| `js/app.js` | Spiellogik, Bibliothek, Claude-Fragengenerator, Handy-Anmeldung |
+| `js/schueler.js` | Logik der Handy-Ansicht |
+| `js/vendor/peerjs.min.js` | PeerJS 1.5.4 (MIT) – Verbindung Lehrer-PC ↔ Handys |
+| `js/vendor/qrcode.js` | qrcode-generator 1.4.4 (MIT) – QR-Code |
 
 ## Veröffentlichen mit GitHub Pages
 Settings → Pages → „Deploy from a branch“ → `main` / `(root)`.
 
 Die Quiz-Bibliothek wird im Browser gespeichert (localStorage). Über „Exportieren“ und „Importieren“ lassen sich die Quizze auf andere Geräte übertragen.
+
+## Handy-Anmeldung
+Der Lehrer-PC öffnet einen Raum mit einem 5-stelligen Code. Die Handys verbinden sich direkt mit dem Lehrer-PC (WebRTC über den kostenlosen PeerJS-Server). Lehrer-PC und Handys brauchen Internet. Der Lehrer-PC muss während des Spiels geöffnet bleiben.
