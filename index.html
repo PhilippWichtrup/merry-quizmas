@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merry Quizmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main>
+<header class="wrap top">
+  <h1>Merry <span>Quizmas</span></h1>
+  <nav class="tools" aria-label="Navigation">
+    <button type="button" data-v="lib">Bibliothek</button>
+    <button type="button" data-v="setup">Spiel einrichten</button>
+    <button type="button" data-v="game" id="nGame" hidden>Zum Rennen</button>
+    <button id="bSound" type="button" aria-pressed="true">Ton an</button>
+    <button id="bFull" type="button">Vollbild</button>
+  </nav>
+</header>
+
+<section class="wrap" aria-label="Rennbahn">
+  <div class="board">
+    <div class="scroll"><div class="track" id="track"></div></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</section>
+
+<section class="wrap panel" id="lib" hidden aria-label="Bibliothek">
+  <div class="libhead">
+    <h2>Quiz-Bibliothek</h2>
+    <div class="row">
+      <button type="button" class="gold" id="bGen">Mit Claude erstellen</button>
+      <button type="button" id="bNewQ">Eigenes Quiz anlegen</button>
+      <button type="button" id="bImp">Importieren</button>
+      <button type="button" id="bExpAll">Alle exportieren</button>
+    </div>
+  </div>
+  <input type="file" id="fImp" accept=".json,.txt,application/json,text/plain" hidden>
+  <p class="msg" id="libMsg" aria-live="polite"></p>
+  <div class="libgrid" id="libGrid"></div>
+  <p class="hint" style="margin-top:16px">Die Bibliothek wird in diesem Browser gespeichert. Mit „Exportieren“ sicherst du Quizze als Datei und kannst sie auf einem anderen Gerät wieder importieren.</p>
+</section>
+
+<section class="wrap panel" id="edit" hidden aria-label="Quiz bearbeiten">
+  <div class="card form">
+    <h2 id="eHead">Quiz bearbeiten</h2>
+    <div class="row"><label for="eTitle">Titel</label><input type="text" id="eTitle" maxlength="60" placeholder="z. B. Bruchrechnung Klasse 6"></div>
+    <div class="row"><label for="eMeta">Klasse / Fach</label><input type="text" id="eMeta" maxlength="60" placeholder="z. B. Klasse 6 · Mathe"></div>
+    <p class="hint">Eine Frage pro Zeile: <b>Frage | richtige Antwort | falsch | falsch | falsch</b>. Nur <b>Frage | Antwort</b> ergibt eine offene Frage. Zeilen mit # werden übersprungen. Prüfe von Claude erstellte Fragen kurz, bevor du speicherst.</p>
+    <textarea id="eText" spellcheck="false" aria-label="Fragen"></textarea>
+    <div class="row"><span id="eInfo" class="hint"></span><span style="flex:1"></span><button type="button" id="eCopy">Als Text kopieren</button><button type="button" id="eCancel">Abbrechen</button><button type="button" class="pri" id="eSave">In Bibliothek speichern</button></div>
+    <ul class="prev" id="ePrev" aria-label="Vorschau"></ul>
+  </div>
+</section>
+
+<section class="wrap panel" id="gen" hidden aria-label="Fragen mit Claude erstellen">
+  <div class="grid2">
+    <div class="card form">
+      <h2>Fragen mit Claude erstellen</h2>
+      <div class="row"><label for="gTopic">Thema</label><input type="text" id="gTopic" maxlength="120" placeholder="z. B. Der Wasserkreislauf"></div>
+      <div class="row"><label for="gSubj">Fach</label><input type="text" id="gSubj" maxlength="40" placeholder="optional, z. B. Erdkunde"></div>
+      <div class="row"><label for="gGrade">Klassenstufe</label><select id="gGrade"></select></div>
+      <div class="row"><label for="gN">Anzahl Fragen</label><select id="gN"><option>10</option><option>15</option><option>20</option><option>25</option><option>30</option><option>40</option></select></div>
+      <div class="row"><label for="gDiff">Schwierigkeit</label><select id="gDiff"><option>leicht</option><option>mittel</option><option>schwer</option></select></div>
+      <div class="row"><label for="gType">Fragetyp</label><select id="gType"><option value="mc">Nur Multiple Choice (A–D)</option><option value="mix">Gemischt mit offenen Fragen</option></select></div>
+      <label for="gNote" style="display:block;margin-top:8px">Weitere Wünsche an Claude</label>
+      <textarea id="gNote" class="small" placeholder="optional, z. B. „Nur Inhalte aus Kapitel 3“ oder „Viele Fragen zu Fachbegriffen“"></textarea>
+    </div>
+    <div class="card">
+      <h2>So kommen die Fragen ins Spiel</h2>
+      <p class="hint" style="margin:0">Kostenlos über claude.ai – du brauchst nur dein Claude-Konto.</p>
+      <ol class="howto">
+        <li><button type="button" class="gold" id="gCopy">Auftrag kopieren</button></li>
+        <li>In <a href="https://claude.ai/new" target="_blank" rel="noopener">claude.ai</a> einfügen und abschicken.</li>
+        <li>Claudes Antwort kopieren und hier einfügen:
+          <textarea id="gPaste" class="small" spellcheck="false" placeholder="Antwort von Claude hier einfügen …"></textarea>
+          <button type="button" class="pri" id="gUse" style="margin-top:8px">Antwort übernehmen</button></li>
+      </ol>
+      <p class="msg" id="gStat" aria-live="polite"></p>
+      <details><summary>Auftrag an Claude ansehen</summary><pre id="gPrompt"></pre></details>
+    </div>
+  </div>
+</section>
+
+<section class="wrap panel" id="setup" hidden aria-label="Einstellungen">
+  <div class="grid2">
+    <div class="card teams">
+      <h2>Teams</h2>
+      <div class="row"><label for="tCount">Anzahl Teams</label><select id="tCount"></select><span class="hint">bis zu 8 Schlitten</span></div>
+      <div id="tList"></div>
+    </div>
+    <div class="card">
+      <h2>Strecke und Regeln</h2>
+      <div class="row"><label for="sN">Felder bis zum Ziel</label><input id="sN" type="number" min="5" max="20" value="10" style="width:90px"></div>
+      <div class="row"><label for="sM">Berge auf der Strecke</label><select id="sM"><option>0</option><option>1</option><option>2</option><option>3</option></select></div>
+      <div class="row"><label for="sP">Ein Feld zurück nach</label><select id="sP"><option value="2">2 falschen Antworten</option><option value="3">3 falschen Antworten</option></select></div>
+      <div class="row"><input id="sC" type="checkbox" style="width:22px;height:22px"><label for="sC">Nur Fehler in Folge zählen (richtige Antwort setzt zurück)</label></div>
+      <div class="row"><input id="sH" type="checkbox" style="width:22px;height:22px" checked><label for="sH">Antworten der Teams bis zum Auflösen verdecken</label></div>
+      <div class="row"><label for="sT">Zeit pro Frage</label><select id="sT"><option value="0">ohne Timer</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option><option value="90">90 s</option></select></div>
+      <ul class="rules">
+        <li>Richtige Antwort: der Schlitten zieht ein Feld weiter.</li>
+        <li>Berg: zwei richtige Antworten nötig. Nach der ersten steckt der Schlitten im Aufstieg.</li>
+        <li>Nach 2 bzw. 3 falschen Antworten geht es ein Feld zurück (nie hinter den Nordpol).</li>
+        <li>Keine Antwort abgegeben zählt als falsch.</li>
+        <li>Wer den Weihnachtsbaum erreicht, legt seine Geschenke ab und steht auf dem Siegertreppchen.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="card" style="margin-top:18px">
+    <h2>Quiz auswählen</h2>
+    <div class="row"><label for="qSel">Quiz</label><select id="qSel" style="flex:1"></select></div>
+    <p class="hint" id="qInfo" style="margin:0"></p>
+    <div class="row"><button type="button" id="bToLib">Zur Bibliothek</button><button type="button" class="gold" id="bToGen">Neues Quiz mit Claude erstellen</button></div>
+  </div>
+  <div class="start"><button type="button" id="bResume" hidden>Spiel fortsetzen</button><button type="button" class="pri" id="bStart">Rennen starten</button></div>
+</section>
+
+<section class="wrap panel" id="game" hidden aria-label="Spiel">
+  <div class="game">
+    <div class="card" id="qCard">
+      <div class="qhead"><span id="qNum"></span><span id="tLeft"></span></div>
+      <div class="qtext" id="qT"></div>
+      <div id="qO"></div>
+      <div class="timer" id="tBar" hidden><i></i></div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:22px">Antworten der Teams</h2>
+      <div class="ans" id="ans"></div>
+      <div class="ctrl">
+        <button type="button" class="pri" id="bReveal">Auflösen</button>
+        <button type="button" class="gold" id="bNext" hidden>Nächste Frage</button>
+        <button type="button" id="bUndo" hidden>Rückgängig</button>
+        <button type="button" id="bEnd">Siegerehrung</button>
+      </div>
+      <p class="hint" style="margin:10px 0 0">Tipp: Enter löst auf bzw. zeigt die nächste Frage.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<div class="ov" id="pod" hidden role="dialog" aria-modal="true" aria-labelledby="podT">
+  <div class="pod">
+    <h2 id="podT">Frohe Weihnachten!</h2>
+    <div class="steps" id="steps"></div>
+    <ol class="rest" id="rest"></ol>
+    <div class="row" style="justify-content:center"><button type="button" id="bBack">Zurück zum Rennen</button><button type="button" class="pri" id="bNew">Neues Spiel</button></div>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sled" viewBox="0 0 132 58">
+    <path d="M56 30 L94 25" stroke="#7a4a2a" stroke-width="1.6" fill="none"/>
+    <g stroke="#6b4226" stroke-width="3.2" stroke-linecap="round"><path d="M92 36 L88 50"/><path d="M96 37 L97 51"/><path d="M108 36 L106 50"/><path d="M112 34 L117 47"/></g>
+    <ellipse cx="102" cy="31" rx="15" ry="8" fill="#8a5a34"/><ellipse cx="100" cy="34" rx="9" ry="3.5" fill="#c8996a"/>
+    <path d="M112 28 L118 16" stroke="#8a5a34" stroke-width="6" stroke-linecap="round"/>
+    <ellipse cx="121" cy="14" rx="7" ry="4.5" fill="#8a5a34"/><circle cx="127.5" cy="14.5" r="2.2" fill="#2b1a10"/><circle cx="121" cy="12.5" r="1" fill="#111"/>
+    <path d="M116 10 L113 2 M114.5 6 L110 5 M120 10 L122 2 M121 6 L125.5 4" stroke="#d8b27a" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M86 28 l-5 -2" stroke="#8a5a34" stroke-width="3" stroke-linecap="round"/>
+    <path d="M94 25 Q102 22 112 26" stroke="#f4c74f" stroke-width="2.2" fill="none"/>
+    <rect x="10" y="13" width="13" height="11" rx="1.5" fill="#2a9d8f"/><path d="M16.5 13 V24 M10 18.5 H23" stroke="#fff" stroke-width="1.6"/>
+    <rect x="20" y="8" width="11" height="15" rx="1.5" fill="#f4c74f"/><path d="M25.5 8 V23" stroke="#d7263d" stroke-width="1.8"/><path d="M22 6 q3.5 -4 3.5 2 q0 -6 3.5 -2" stroke="#d7263d" stroke-width="1.5" fill="none"/>
+    <path d="M44 22 q-9 -2 -8 -10 q2 -6 9 -5 q7 1 7 7 v8 z" fill="#c1121f"/>
+    <path d="M37 16 h14" stroke="#fff" stroke-width="2.4"/>
+    <circle cx="45" cy="5.5" r="4.6" fill="#f1c7a5"/>
+    <path d="M40.5 6 q4.5 9 9 0 q-1 3 -4.5 2.5 q-3.5 .5 -4.5 -2.5z" fill="#fff"/>
+    <path d="M40 4 Q44 -5 52 1 L50 3 Z" fill="#c1121f"/><circle cx="52.5" cy="1.5" r="2" fill="#fff"/><path d="M40 4 h10" stroke="#fff" stroke-width="2"/>
+    <path d="M6 36 Q6 22 18 22 L54 22 Q60 22 62 30 L62 38 L12 40 Q6 40 6 36 Z" fill="currentColor"/>
+    <path d="M10 25 H56" stroke="#fff6" stroke-width="2"/>
+    <path d="M18 40 V46 M50 39 V46" stroke="#b8901f" stroke-width="2.4"/>
+    <path d="M2 46 H62 Q72 46 70 38" stroke="#e0b330" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="tree" viewBox="0 0 60 80">
+    <rect x="26" y="62" width="8" height="12" fill="#6b4226"/>
+    <path d="M30 6 L52 40 H40 L56 64 H4 L20 40 H8 Z" fill="#1f7a4d"/><path d="M30 6 L52 40 H40 L56 64 H30 Z" fill="#17653f"/>
+    <path d="M12 52 Q30 58 48 48" stroke="#f4c74f" stroke-width="1.6" fill="none"/>
+    <circle cx="22" cy="44" r="3" fill="#d7263d"/><circle cx="38" cy="54" r="3" fill="#f4c74f"/><circle cx="34" cy="30" r="2.6" fill="#2b6fd6"/><circle cx="18" cy="58" r="2.6" fill="#fff"/>
+    <path d="M30 0 l2.4 5 5.4 .6 -4 3.6 1.1 5.3 -4.9 -2.7 -4.9 2.7 1.1 -5.3 -4 -3.6 5.4 -.6z" fill="#f4c74f"/>
+  </symbol>
+  <symbol id="mtn" viewBox="0 0 100 60">
+    <path d="M0 60 L38 8 L56 30 L68 18 L100 60 Z" fill="#7c8fb5"/><path d="M38 8 L56 30 L50 60 H0 Z" fill="#6a7ca3"/>
+    <path d="M38 8 L49 23 L43 21 L37 26 L32 20 L28 22 Z" fill="#fff"/><path d="M68 18 L77 30 L72 28 L67 31 L62 26 Z" fill="#fff"/>
+  </symbol>
+  <symbol id="pole" viewBox="0 0 60 80">
+    <ellipse cx="30" cy="74" rx="22" ry="4" fill="#c6dbf2"/>
+    <rect x="25" y="14" width="10" height="60" fill="#fff" stroke="#c9d6e6"/>
+    <path d="M25 22 L35 16 M25 34 L35 28 M25 46 L35 40 M25 58 L35 52 M25 70 L35 64" stroke="#d7263d" stroke-width="5"/>
+    <circle cx="30" cy="11" r="6" fill="#f4c74f"/>
+    <rect x="4" y="30" width="52" height="14" rx="3" fill="#d7263d"/><text x="30" y="40.5" text-anchor="middle" font-size="9" font-weight="900" fill="#fff" font-family="Nunito,sans-serif">NORDPOL</text>
+  </symbol>
+</svg>
+
+<script src="js/fragen.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

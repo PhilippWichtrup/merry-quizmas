@@ -1,0 +1,134 @@
+/* VOICE: fröhlich, klar lesbar am Beamer, wie ein Brettspiel im Klassenzimmer
+   IDEA: eine verschneite Rennbahn vom Nordpol zu den Weihnachtsbäumen – das Spielbrett ist das Bild
+   PICTURE: Bahnen mit Rentier-Schlitten in Teamfarben, Berge als Hindernisse, Bäume mit Geschenken am Ziel
+   COLOUR and TYPE: Nachtblau als Grund, Schneeweiß für die Bahn, Weihnachtsrot und Gold als Akzent; Mountains of Christmas + Nunito
+   LAYOUT: Rennbahn oben, darunter Einstellungen bzw. Frage-Pult; schmal: Bahn scrollt seitlich */
+html{background:#081430}
+:root{color-scheme:dark;--sky:#0b1a3a;--sky2:#142a5c;--snow:#eef5fd;--snow2:#dde9f7;--ink:#f5f8ff;--mut:#aebbd8;--red:#d7263d;--gold:#f4c74f;--pine:#1f7a4d;--card:#172f63;--line:#2b4580}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 500px at 70% -10%,#24427f 0%,transparent 60%),linear-gradient(var(--sky),#081430);background-attachment:fixed;color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:8px 16px;font-weight:800;background:var(--line);transition:transform .1s,background .2s}
+button:hover{background:#3a5aa0}button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.pri{background:var(--red);color:#fff}button.pri:hover{background:#ef3a52}
+button.gold{background:var(--gold);color:#2a1d00}button.gold:hover{background:#ffd76a}
+button:disabled{opacity:.45;cursor:default;transform:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,12px)}
+.muted{color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0 10px}
+.top h1{font-family:"Mountains of Christmas",cursive;font-size:clamp(32px,4.4vw,52px);color:#fff;text-shadow:0 3px 0 #08122a;flex:1 1 auto}
+.top h1 span{color:var(--gold)}
+.top .tools{display:flex;gap:8px;flex-wrap:wrap}
+.top .tools button{background:transparent;border:2px solid var(--line);font-size:15px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,105vh)}}
+main{position:relative;z-index:1}
+.board{background:#0e2250;border:3px solid #2f4d8f;border-radius:20px;padding:10px;box-shadow:0 20px 50px #0008}
+.scroll{overflow-x:auto}
+.track{min-width:680px;display:grid;gap:4px}
+.lane,.thead{display:grid;grid-template-columns:var(--lab,190px) minmax(0,1fr);gap:6px;align-items:stretch}
+.thead .cells{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));font-size:13px;font-weight:800;color:var(--mut);text-align:center}
+.thead .cells b{color:var(--gold)}
+.lab{display:flex;flex-direction:column;justify-content:center;padding:4px 10px;border-radius:12px;background:var(--card);border-left:8px solid var(--tc);line-height:1.15}
+.lab .nm{font-weight:900;font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab .st{font-size:13px;color:var(--mut);display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-height:18px}
+.dots{display:inline-flex;gap:3px}.dots i{width:10px;height:10px;border-radius:50%;border:2px solid #ff8a98}.dots i.on{background:#ff4d63;border-color:#ff4d63}
+.road{position:relative;display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));height:var(--lh,80px);border-radius:12px;overflow:hidden;background:var(--snow)}
+.road>div{border-right:2px dashed #b9cde6;position:relative}
+.lane:nth-child(odd) .road{background:var(--snow2)}
+.road .pole{background:repeating-linear-gradient(135deg,#fff 0 10px,#e9f2fc 10px 20px);border-right:3px solid #9fc0e6}
+.road .pole svg,.road .mt svg,.road .fin svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px)}
+.road .fin{border-right:0;background:linear-gradient(90deg,var(--snow2),#d6ecdd)}
+.road .fin .gifts{position:absolute;right:6%;bottom:3px;display:flex;gap:2px}
+.road .fin .gifts i{width:12px;height:12px;border-radius:2px;background:var(--tc);box-shadow:inset 0 -3px #0003,inset 5px 0 #fff4;transform:scale(0);transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.lane.done .gifts i{transform:scale(1)}.lane.done .gifts i:nth-child(2){transition-delay:.15s}.lane.done .gifts i:nth-child(3){transition-delay:.3s}
+.road .sled{position:absolute;top:0;height:100%;width:calc(100% / var(--c));transition:left .9s cubic-bezier(.4,1.3,.5,1),transform .6s;color:var(--tc);z-index:2;pointer-events:none}
+.sled svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px #0004)}
+.road .sled.climb{transform:translateY(-16%) rotate(-12deg)}
+.road .sled.climb .bub{rotate:12deg}
+.road .sled.shake{animation:shake .5s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bub{position:absolute;left:50%;bottom:2px;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:900;padding:1px 8px;border-radius:99px;background:#fff;color:#0b1a3a;box-shadow:0 2px 6px #0004;opacity:0;transition:opacity .3s}
+.bub.show{opacity:1}.bub.ok{background:#c9f5d9;color:#0b5a2e}.bub.bad{background:#ffd6dc;color:#8a1022}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut);padding:8px 4px 0}
+.panel{margin:18px auto 40px}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font-size:24px;margin-bottom:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}
+label{font-weight:700}
+input[type=text],input[type=number],input[type=password],select,textarea{background:#0d1f49;border:2px solid var(--line);border-radius:10px;padding:8px 10px;font-size:16px;min-height:44px}
+input[type=color]{width:44px;height:44px;border:2px solid var(--line);border-radius:10px;background:none;padding:2px}
+.teams .row input[type=text]{flex:1}
+textarea{width:100%;min-height:260px;font-size:15px;line-height:1.45;resize:vertical}
+.rules{margin:0;padding-left:20px}.rules li{margin:4px 0}
+.hint{font-size:14px;color:var(--mut)}
+.start{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end;margin-top:18px}
+.start button{font-size:20px;padding:12px 28px}
+@media(max-width:820px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.tools button.on{border-color:var(--gold);color:var(--gold)}
+.libhead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.libhead h2{font-size:clamp(28px,3vw,36px)}
+.libgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:16px;margin-top:12px}
+.qz{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.qz.cur{border-color:var(--gold)}
+.qzt{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.qzt h3{font-size:21px}
+.tag{flex:none;font-size:13px;font-weight:800;padding:2px 10px;border-radius:99px;background:#0d1f49;color:var(--gold)}
+.qz .hint{margin:0}.qz .ex{margin:0 0 6px;color:#d5def2;font-size:15px;flex:1}
+.qz .row{margin:0}.qz .row button{padding:6px 12px;font-size:15px}
+.empty{grid-column:1/-1;text-align:center;padding:40px 16px;border:2px dashed var(--line);border-radius:18px}
+.prev{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;max-height:460px;overflow:auto}
+.prev li{background:#0d1f49;border-radius:10px;padding:8px 12px;font-size:15px}
+.prev li b{display:block}
+.prev span{display:inline-block;margin:4px 6px 0 0;padding:1px 8px;border-radius:99px;background:#24345e;font-size:13px}
+.prev span.ok{background:#1f7a4d}
+.form .row label{min-width:130px}
+.form .row input[type=text],.form .row select{flex:1}
+.howto{padding-left:22px;margin:8px 0}.howto li{margin:10px 0}
+.card h3{font-size:19px;margin:16px 0 4px;color:var(--gold)}
+pre#gPrompt{white-space:pre-wrap;background:#0d1f49;padding:12px;border-radius:10px;font-size:13px;margin:8px 0 0}
+details{margin-top:14px;border-top:2px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--gold)}
+a{color:var(--gold);font-weight:800}
+.msg{min-height:24px;font-weight:800;color:var(--gold);margin:4px 0}
+.msg.err{color:#ff8a98}
+textarea.small{min-height:110px}
+.game{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.qhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;color:var(--mut);font-weight:800;font-size:15px}
+.qtext{font-size:clamp(24px,2.8vw,36px);font-weight:900;line-height:1.2;margin:8px 0 16px;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;gap:12px;align-items:center;padding:14px;border-radius:14px;font-size:clamp(18px,1.8vw,24px);font-weight:800;color:#fff;transition:opacity .3s,transform .3s}
+.opt b{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:#0003;font-size:22px}
+.o0{background:var(--red)}.o1{background:#2b6fd6}.o2{background:#c98f00}.o3{background:var(--pine)}
+.revealed .opt:not(.right){opacity:.3}.revealed .opt.right{transform:scale(1.03);box-shadow:0 0 0 4px #fff}
+.open{padding:16px;border-radius:14px;background:#0d1f49;border:2px dashed var(--line);font-size:20px;font-weight:800}
+.timer{height:10px;border-radius:99px;background:#0d1f49;margin-top:16px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:var(--gold);transition:width 1s linear}
+.timer.low i{background:var(--red)}
+.ans{display:grid;gap:8px}
+.ar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 6px 6px 12px;border-radius:12px;background:#0d1f49;border-left:8px solid var(--tc)}
+.ar .n{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ar .n small{display:block;font-weight:700;color:var(--mut);font-size:13px}
+.ar .bs{display:flex;gap:6px}
+.ar .bs button{min-width:44px;padding:6px 10px}
+.ar .bs button.sel{background:#fff;color:#0b1a3a}
+.hide .ar.has .bs button{background:var(--line);color:var(--ink)}
+.ar.ok{background:#124a32}.ar.bad{background:#5a1424}.ar.fin{opacity:.55}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.ctrl button{flex:1 1 auto;font-size:18px}
+@media(max-width:900px){.game{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.ov{position:fixed;inset:0;z-index:10;background:#050c1fe6;display:grid;place-items:center;padding:20px}
+.ov[hidden]{display:none}
+.pod{max-width:760px;width:100%;text-align:center}
+.pod h2{font-family:"Mountains of Christmas",cursive;font-size:clamp(40px,6vw,64px);color:var(--gold)}
+.steps{display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:24px 0 16px}
+.step{flex:1;max-width:200px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.step .s{width:100%;border-radius:12px 12px 0 0;display:grid;place-items:center;font-size:40px;font-weight:900;color:#2a1d00}
+.step svg{width:100%;height:70px;color:var(--tc)}
+.step .nm{font-weight:900;font-size:18px}
+.rest{list-style:none;padding:0;margin:0 auto 20px;max-width:420px;text-align:left}
+.rest li{padding:8px 12px;border-bottom:1px solid var(--line);display:flex;gap:10px}
